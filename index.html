@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Store - Advanced Management & POS System</title>
+    <meta name="description" content="A premium, state-of-the-art Store Management and Point of Sale system with real-time inventory tracking, transaction history, and QR receipt generation.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">⚡</span>
+                <span class="brand-text">ApexStore</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="dashboard" id="nav-dashboard">
+                    <span class="nav-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    </span>
+                    <span class="nav-text">Dashboard</span>
+                </button>
+                <button class="nav-btn" data-tab="pos" id="nav-pos">
+                    <span class="nav-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    </span>
+                    <span class="nav-text">POS Register</span>
+                </button>
+                <button class="nav-btn" data-tab="inventory" id="nav-inventory">
+                    <span class="nav-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </span>
+                    <span class="nav-text">Inventory</span>
+                </button>
+                <button class="nav-btn" data-tab="transactions" id="nav-transactions">
+                    <span class="nav-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </span>
+                    <span class="nav-text">Transactions</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <span class="theme-label">Dark Mode</span>
+                    <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+                        <span class="toggle-slider"></span>
+                    </button>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">AD</div>
+                    <div class="user-info">
+                        <span class="user-name">Admin Drawer</span>
+                        <span class="user-role">Manager</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-workspace">
+            
+            <!-- Global Header -->
+            <header class="workspace-header">
+                <div class="header-left">
+                    <h1 id="current-view-title">Dashboard</h1>
+                    <p class="header-subtitle">Welcome back! Here is what is happening today.</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-time-display" id="header-datetime">Thursday, June 4, 2026 12:00 PM</div>
+                    <span class="status-badge online"><span class="pulse-dot"></span> System Live</span>
+                </div>
+            </header>
+            
+            <!-- Views Panel Container -->
+            <div class="view-panel-container">
+                
+                <!-- 1. DASHBOARD VIEW -->
+                <section class="view-panel active" id="view-dashboard">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card gradient-primary">
+                            <div class="stat-header">
+                                <span class="stat-title">Total Revenue</span>
+                                <span class="stat-icon">💰</span>
+                            </div>
+                            <h2 class="stat-value" id="dash-total-sales">Rs 0.00</h2>
+                            <div class="stat-footer">
+                                <span class="stat-trend trend-up">↑ Live Update</span>
+                                <span class="stat-meta">Accumulated sales</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-success">
+                            <div class="stat-header">
+                                <span class="stat-title">Total Transactions</span>
+                                <span class="stat-icon">📦</span>
+                            </div>
+                            <h2 class="stat-value" id="dash-total-transactions">0</h2>
+                            <div class="stat-footer">
+                                <span class="stat-trend">Checkout counts</span>
+                                <span class="stat-meta">Deducted stock logs</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-danger">
+                            <div class="stat-header">
+                                <span class="stat-title">Low Stock Alerts</span>
+                                <span class="stat-icon">⚠️</span>
+                            </div>
+                            <h2 class="stat-value" id="dash-low-stock-count">0</h2>
+                            <div class="stat-footer">
+                                <span class="stat-trend trend-down" id="dash-low-stock-badge">0 items warning</span>
+                                <span class="stat-meta">Stock level &le; 5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Detail Layout -->
+                    <div class="dashboard-details">
+                        <!-- Left: Stock warning trackers -->
+                        <div class="panel list-panel">
+                            <div class="panel-header">
+                                <h3>📉 Stock Level Warnings</h3>
+                                <p>Items requiring urgent restocking attention.</p>
+                            </div>
+                            <div class="stock-alerts-list" id="dashboard-stock-alerts">
+                                <div class="empty-state">No low stock items! Store is fully stocked.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right: Recent sales log -->
+                        <div class="panel list-panel">
+                            <div class="panel-header">
+                                <h3>🧾 Recent Checkout Transactions</h3>
+                                <p>Latest customer transactions processed.</p>
+                            </div>
+                            <div class="recent-sales-list" id="dashboard-recent-sales">
+                                <div class="empty-state">No transactions recorded today yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 2. POS REGISTER VIEW -->
+                <section class="view-panel" id="view-pos">
+                    <div class="pos-workspace">
+                        
+                        <!-- Left Catalog Column -->
+                        <div class="pos-catalog-col">
+                            <div class="catalog-filters">
+                                <div class="search-box">
+                                    <span class="search-icon">🔍</span>
+                                    <input type="text" id="pos-search-input" placeholder="Search product name or SKU...">
+                                </div>
+                                <div class="category-tabs" id="pos-category-tabs">
+                                    <button class="category-tab active" data-category="all">All</button>
+                                    <button class="category-tab" data-category="groceries">Groceries</button>
+                                    <button class="category-tab" data-category="electronics">Electronics</button>
+                                    <button class="category-tab" data-category="clothing">Clothing</button>
+                                    <button class="category-tab" data-category="stationery">Stationery</button>
+                                    <button class="category-tab" data-category="general">General</button>
+                                </div>
+                            </div>
+                            
+                            <div class="pos-catalog-grid" id="pos-products-grid">
+                                <!-- Populated dynamically by script.js -->
+                            </div>
+                        </div>
+                        
+                        <!-- Right Cart Column -->
+                        <div class="pos-cart-col">
+                            <div class="panel cart-panel">
+                                <div class="cart-header">
+                                    <h3>🛒 Current Register Cart</h3>
+                                    <button class="btn btn-clear-cart" id="clear-cart-btn" title="Clear all items in cart">Empty</button>
+                                </div>
+                                
+                                <div class="pos-cart-wrapper">
+                                    <table id="pos-cart-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Price</th>
+                                                <th>Qty</th>
+                                                <th>Total</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="pos-cart-items">
+                                            <!-- Cart entries inject here -->
+                                            <tr class="empty-cart-row">
+                                                <td colspan="5">
+                                                    <div class="empty-cart-state">
+                                                        <span class="empty-cart-icon">🛒</span>
+                                                        <p>Cart is currently empty.</p>
+                                                        <small>Click items in the catalog to add them.</small>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="cart-calculations">
+                                    <div class="calc-row">
+                                        <span>Subtotal</span>
+                                        <span id="pos-calc-subtotal">Rs 0.00</span>
+                                    </div>
+                                    <div class="calc-row highlighted">
+                                        <span>Grand Total</span>
+                                        <span id="pos-calc-total">Rs 0.00</span>
+                                    </div>
+                                    
+                                    <div class="cash-register-calc">
+                                        <div class="calc-input-group">
+                                            <label for="pos-cash-received">Cash Paid (PKR)</label>
+                                            <div class="input-wrapper">
+                                                <span class="currency-label">Rs</span>
+                                                <input type="number" id="pos-cash-received" min="0" step="1" placeholder="0">
+                                            </div>
+                                        </div>
+                                        <div class="calc-input-group">
+                                            <label>Change Return</label>
+                                            <div class="change-output" id="pos-change-due">Rs 0.00</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn btn-checkout-execute" id="pos-checkout-btn" disabled>
+                                        Deduct Inventory & Checkout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </section>
+                
+                <!-- 3. INVENTORY MANAGEMENT VIEW -->
+                <section class="view-panel" id="view-inventory">
+                    <div class="inventory-layout">
+                        
+                        <!-- Left Panel: Create or edit product details -->
+                        <div class="panel form-panel">
+                            <h3 id="form-heading"><span class="form-icon">➕</span> Add Product Record</h3>
+                            <p class="form-subheading">Update item records inside the store inventory database.</p>
+                            
+                            <form id="product-form">
+                                <input type="hidden" id="product-id">
+                                
+                                <div class="form-group">
+                                    <label for="product-name">Product Name *</label>
+                                    <input type="text" id="product-name" placeholder="e.g. Premium White Bread" required>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="product-sku">SKU / Barcode</label>
+                                        <input type="text" id="product-sku" placeholder="e.g. APX-982">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="product-category">Category *</label>
+                                        <select id="product-category" required>
+                                            <option value="groceries">Groceries</option>
+                                            <option value="electronics">Electronics</option>
+                                            <option value="clothing">Clothing</option>
+                                            <option value="stationery">Stationery</option>
+                                            <option value="general">General</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="product-price">Price (PKR) *</label>
+                                        <div class="input-wrapper">
+                                            <span class="currency-label">Rs</span>
+                                            <input type="number" id="product-price" min="0.01" step="0.01" placeholder="0.00" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="product-stock">Stock Quantity *</label>
+                                        <input type="number" id="product-stock" min="0" placeholder="0" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" id="submit-btn" class="btn btn-success-fill">Add Product</button>
+                                    <button type="button" id="cancel-btn" class="btn btn-secondary-outline hidden">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Right Panel: Inventory List & Search filters -->
+                        <div class="panel list-panel table-panel">
+                            <div class="panel-header-actions">
+                                <div>
+                                    <h3>📦 Warehouse Stock Inventory</h3>
+                                    <p>Browse and update available stock products.</p>
+                                </div>
+                                <div class="table-filters">
+                                    <div class="search-box">
+                                        <span class="search-icon">🔍</span>
+                                        <input type="text" id="inventory-search-input" placeholder="Search Name or SKU...">
+                                    </div>
+                                    <select id="inventory-filter-category" class="filter-select">
+                                        <option value="all">All Categories</option>
+                                        <option value="groceries">Groceries</option>
+                                        <option value="electronics">Electronics</option>
+                                        <option value="clothing">Clothing</option>
+                                        <option value="stationery">Stationery</option>
+                                        <option value="general">General</option>
+                                    </select>
+                                    <select id="inventory-filter-stock" class="filter-select">
+                                        <option value="all">All Stock Statuses</option>
+                                        <option value="instock">In Stock</option>
+                                        <option value="lowstock">Low Stock (&le;5)</option>
+                                        <option value="outofstock">Out of Stock (0)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="inventory-table">
+                                    <thead>
+                                        <tr>
+                                            <th>SKU</th>
+                                            <th>Product Name</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
+                                            <th class="actions-th">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventory-table-body">
+                                        <!-- Dynamically generated rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </section>
+                
+                <!-- 4. TRANSACTIONS LOG VIEW -->
+                <section class="view-panel" id="view-transactions">
+                    <div class="panel list-panel table-panel full-width">
+                        <div class="panel-header-actions">
+                            <div>
+                                <h3>🧾 Customer Transaction Logs</h3>
+                                <p>Comprehensive history of receipt checkouts and payments.</p>
+                            </div>
+                            <div class="table-filters">
+                                <div class="search-box">
+                                    <span class="search-icon">🔍</span>
+                                    <input type="text" id="transaction-search-input" placeholder="Search receipt number...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table id="transactions-table">
+                                <thead>
+                                    <tr>
+                                        <th>Receipt ID</th>
+                                        <th>Date &amp; Time</th>
+                                        <th>Items Ordered</th>
+                                        <th>Amount Paid</th>
+                                        <th>Cash Handover</th>
+                                        <th>Return Change</th>
+                                        <th class="actions-th">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactions-table-body">
+                                    <!-- Dynamic Transaction rows list -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+    <!-- RECEIPT MODAL POPUP -->
+    <div id="receipt-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-body" id="receipt-print-area">
+                <div class="receipt-header-logo">⚡</div>
+                <h2 class="receipt-store-title">APEX SUPERSTORE</h2>
+                <p class="receipt-store-sub">123 Industrial Area, Block D, Karachi</p>
+                <p class="receipt-store-sub">Phone: +92 21 111-273-978</p>
+                
+                <div class="receipt-divider"></div>
+                
+                <div class="receipt-meta-info">
+                    <div><strong>Receipt ID:</strong> <span id="receipt-number">#102839</span></div>
+                    <div><strong>Date &amp; Time:</strong> <span id="receipt-date">Thursday, June 4, 2026 12:00 PM</span></div>
+                </div>
+                
+                <div class="receipt-divider"></div>
+                
+                <table class="receipt-bill-table">
+                    <thead>
+                        <tr>
+                            <th>Item Details</th>
+                            <th>Qty</th>
+                            <th class="text-right">Price</th>
+                            <th class="text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="receipt-items">
+                        <!-- Receipt items list dynamically injected -->
+                    </tbody>
+                </table>
+                
+                <div class="receipt-divider"></div>
+                
+                <div class="receipt-summary-block">
+                    <div class="receipt-sum-row">
+                        <span>Subtotal:</span>
+                        <span id="receipt-subtotal-val">Rs 0.00</span>
+                    </div>
+                    <div class="receipt-sum-row highlighted">
+                        <span>Grand Total:</span>
+                        <strong id="receipt-total-amount">Rs 0.00</strong>
+                    </div>
+                    <div class="receipt-sum-row">
+                        <span>Cash Paid:</span>
+                        <span id="receipt-cash-paid">Rs 0.00</span>
+                    </div>
+                    <div class="receipt-sum-row">
+                        <span>Change Returned:</span>
+                        <span id="receipt-change-returned">Rs 0.00</span>
+                    </div>
+                </div>
+                
+                <div class="receipt-divider"></div>
+                
+                <div class="receipt-footer-section">
+                    <div class="qrcode-wrapper">
+                        <div id="receipt-qrcode"></div>
+                    </div>
+                    <p class="receipt-footer-msg">Scan this receipt QR code for validation.</p>
+                    <p class="receipt-footer-thank">Thank you for shopping at ApexStore!</p>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-print-trigger" onclick="window.print()">
+                    🖨️ Print Receipt (Ctrl+P)
+                </button>
+                <button class="btn btn-modal-close" id="close-modal-btn">
+                    Dismiss & Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
