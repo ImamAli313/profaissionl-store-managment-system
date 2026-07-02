@@ -13,12 +13,12 @@ let qrcodeInstance = null;
 
 // Default Inventory Seed (if storage is completely empty)
 const DEFAULT_PRODUCTS = [
-    { id: "101", name: "Premium White Bread", sku: "APX-001", category: "groceries", price: 120, stock: 15 },
-    { id: "102", name: "Organic Farm Eggs (Dozen)", sku: "APX-002", category: "groceries", price: 340, stock: 8 },
-    { id: "103", name: "Wireless Bluetooth Mouse", sku: "APX-003", category: "electronics", price: 1250, stock: 4 },
-    { id: "104", name: "Modern Leather Notebook", sku: "APX-004", category: "stationery", price: 450, stock: 22 },
-    { id: "105", name: "Unisex Cotton Hoodie Black", sku: "APX-005", category: "clothing", price: 2800, stock: 3 },
-    { id: "106", name: "Instant coffee Blend 200g", sku: "APX-006", category: "groceries", price: 950, stock: 0 }
+    { id: "101", name: "Premium White Bread", sku: "APX-001", category: "groceries", price: 120, stock: 15, image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+    { id: "102", name: "Organic Farm Eggs (Dozen)", sku: "APX-002", category: "groceries", price: 340, stock: 8, image: "https://images.unsplash.com/photo-1598965402089-897ce52e8355?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+    { id: "103", name: "Wireless Bluetooth Mouse", sku: "APX-003", category: "electronics", price: 1250, stock: 4, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+    { id: "104", name: "Modern Leather Notebook", sku: "APX-004", category: "stationery", price: 450, stock: 22, image: "https://images.unsplash.com/photo-1531346878377-a54483b14dc0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+    { id: "105", name: "Unisex Cotton Hoodie Black", sku: "APX-005", category: "clothing", price: 2800, stock: 3, image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+    { id: "106", name: "Instant coffee Blend 200g", sku: "APX-006", category: "groceries", price: 950, stock: 0, image: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" }
 ];
 
 if (inventory.length === 0) {
@@ -67,6 +67,7 @@ const productSkuInput = document.getElementById('product-sku');
 const productCategorySelect = document.getElementById('product-category');
 const productPriceInput = document.getElementById('product-price');
 const productStockInput = document.getElementById('product-stock');
+const productImageInput = document.getElementById('product-image');
 
 const inventorySearchInput = document.getElementById('inventory-search-input');
 const inventoryFilterCategory = document.getElementById('inventory-filter-category');
@@ -386,6 +387,7 @@ function renderCatalog() {
         
         card.className = `product-card ${stockClass}`;
         card.innerHTML = `
+            <img src="${p.image || 'https://via.placeholder.com/150'}" alt="${p.name}" class="product-card-img">
             <div class="card-category-tag">${p.category}</div>
             <div class="product-card-title">${p.name}</div>
             <div class="product-card-sku">SKU: ${p.sku || "N/A"}</div>
@@ -620,7 +622,7 @@ function compileReceiptModal(tx) {
     receiptChangeReturned.textContent = formatPrice(tx.changeDue);
     
     // Generate QR Code containing billing metadata
-    const qrText = `Receipt ID: #${tx.id}\nStore: APEX SUPERSTORE\nDate: ${dateStr}\nTotal Due: ${formatPrice(tx.total)}`;
+    const qrText = `Receipt ID: #${tx.id}\nStore: ZR BABA store\nDate: ${dateStr}\nTotal Due: ${formatPrice(tx.total)}`;
     receiptQrcode.innerHTML = ''; // wipe previous QR
     qrcodeInstance = new QRCode(receiptQrcode, {
         text: qrText,
@@ -701,6 +703,7 @@ function handleProductFormSubmit(e) {
     const category = productCategorySelect.value;
     const price = parseFloat(productPriceInput.value);
     const stock = parseInt(productStockInput.value);
+    const image = productImageInput.value.trim();
     
     let sku = productSkuInput.value.trim();
     if (!sku) {
@@ -709,7 +712,7 @@ function handleProductFormSubmit(e) {
     
     if (isEditing) {
         // Update edit item
-        inventory = inventory.map(item => String(item.id) === String(id) ? { id, name, sku, category, price, stock } : item);
+        inventory = inventory.map(item => String(item.id) === String(id) ? { id, name, sku, category, price, stock, image } : item);
         isEditing = false;
         currentEditId = null;
         formHeading.innerHTML = `<span class="form-icon">➕</span> Add Product Record`;
@@ -724,7 +727,7 @@ function handleProductFormSubmit(e) {
                 sku = generateSKU(name, category);
             }
         }
-        inventory.push({ id, name, sku, category, price, stock });
+        inventory.push({ id, name, sku, category, price, stock, image });
     }
     
     localStorage.setItem('store_inventory', JSON.stringify(inventory));
@@ -742,6 +745,7 @@ function editProduct(productId) {
     productCategorySelect.value = item.category;
     productPriceInput.value = item.price;
     productStockInput.value = item.stock;
+    productImageInput.value = item.image || '';
     
     isEditing = true;
     currentEditId = productId;
@@ -768,6 +772,7 @@ function deleteProduct(productId) {
 function clearProductForm() {
     productForm.reset();
     productIdInput.value = '';
+    productImageInput.value = '';
     isEditing = false;
     currentEditId = null;
     formHeading.innerHTML = `<span class="form-icon">➕</span> Add Product Record`;

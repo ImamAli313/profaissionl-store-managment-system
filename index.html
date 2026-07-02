@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apex Store - Advanced Management & POS System</title>
+    <title>ZR BABA store - Advanced Management & POS System</title>
     <meta name="description" content="A premium, state-of-the-art Store Management and Point of Sale system with real-time inventory tracking, transaction history, and QR receipt generation.">
     <!-- Google Fonts: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
         <aside class="sidebar" id="app-sidebar">
             <div class="sidebar-brand">
                 <span class="brand-icon">⚡</span>
-                <span class="brand-text">ApexStore</span>
+                <span class="brand-text">ZR BABA store</span>
             </div>
             
             <nav class="sidebar-nav">
@@ -295,6 +295,11 @@
                                     </div>
                                 </div>
                                 
+                                <div class="form-group">
+                                    <label for="product-image">Image URL</label>
+                                    <input type="url" id="product-image" placeholder="https://example.com/image.jpg">
+                                </div>
+                                
                                 <div class="form-actions">
                                     <button type="submit" id="submit-btn" class="btn btn-success-fill">Add Product</button>
                                     <button type="button" id="cancel-btn" class="btn btn-secondary-outline hidden">Cancel</button>
@@ -399,8 +404,8 @@
         <div class="modal-card">
             <div class="modal-body" id="receipt-print-area">
                 <div class="receipt-header-logo">⚡</div>
-                <h2 class="receipt-store-title">APEX SUPERSTORE</h2>
-                <p class="receipt-store-sub">123 Industrial Area, Block D, Karachi</p>
+                <h2 class="receipt-store-title">ZR BABA store</h2>
+                <p class="receipt-store-sub">peshawar pakistan</p>
                 <p class="receipt-store-sub">Phone: +92 21 111-273-978</p>
                 
                 <div class="receipt-divider"></div>
@@ -454,7 +459,7 @@
                         <div id="receipt-qrcode"></div>
                     </div>
                     <p class="receipt-footer-msg">Scan this receipt QR code for validation.</p>
-                    <p class="receipt-footer-thank">Thank you for shopping at ApexStore!</p>
+                    <p class="receipt-footer-thank">Thank you for shopping at ZR BABA store!</p>
                 </div>
             </div>
             
